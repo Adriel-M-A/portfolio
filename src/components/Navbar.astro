@@ -1,7 +1,7 @@
 ---
 import MobileMenu from "./MobileMenu.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import { PERSONAL_INFO } from "../constants";
+import Logo from "./ui/Logo.astro";
 
 // Para quitar la barra al final si existe, y hacer que el path matchee de forma consistente
 const pathname = Astro.url.pathname;
@@ -9,7 +9,7 @@ const currentPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
 
 const links = [
   { href: "/", label: "Inicio" },
-  { href: "/sobreMi", label: "Sobre mí" },
+  { href: "/sobre-mi", label: "Sobre mí" },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/contacto", label: "Contacto" },
 ];
@@ -21,18 +21,7 @@ const links = [
   <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
     <!-- Logo (Izquierda) -->
     <a href="/" class="flex items-center gap-2 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" aria-label="Ir al inicio">
-      <img
-        src="/logo-dark.svg"
-        alt={PERSONAL_INFO.fullName}
-        width="46"
-        class="h-6 w-auto block dark:hidden"
-      />
-      <img
-        src="/logo-white.svg"
-        alt={PERSONAL_INFO.fullName}
-        width="46"
-        class="h-6 w-auto hidden dark:block"
-      />
+      <Logo />
     </a>
 
     <!-- Navegación y Toggle (Derecha en Desktop) -->
