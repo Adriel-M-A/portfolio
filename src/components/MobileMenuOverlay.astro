@@ -42,17 +42,23 @@ const links = [
     <div
       class="max-w-6xl w-full mx-auto px-6 h-16 flex items-center justify-between border-b border-border bg-surface/50"
     >
-      <a href="/" class="flex items-center gap-2" aria-label="Ir al inicio">
+      <a
+        href="/"
+        class="flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        aria-label="Ir al inicio"
+      >
         <img
           src="/logo-dark.svg"
           alt={PERSONAL_INFO.fullName}
           width="46"
+          height="24"
           class="h-6 w-auto block dark:hidden"
         />
         <img
           src="/logo-white.svg"
           alt={PERSONAL_INFO.fullName}
           width="46"
+          height="24"
           class="h-6 w-auto hidden dark:block"
         />
       </a>
@@ -77,7 +83,7 @@ const links = [
             <a
               href={link.href}
               class:list={[
-                "font-mono text-sm py-3.5 px-4 transition-colors duration-150 border flex items-center justify-between min-h-12",
+                "font-mono text-sm py-3.5 px-4 transition-colors duration-150 border flex items-center justify-between min-h-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 isActive
                   ? "text-foreground font-semibold bg-surface border-foreground/40"
                   : "text-muted-foreground hover:text-foreground bg-card border-border hover:border-foreground/20",
@@ -109,7 +115,7 @@ const links = [
           href={PERSONAL_INFO.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 py-1 text-muted-foreground hover:text-foreground transition-colors"
+          class="inline-flex items-center gap-1.5 py-2.5 min-h-[44px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label="GitHub"
         >
           <Icon name="github" size={16} />
@@ -119,7 +125,7 @@ const links = [
           href={PERSONAL_INFO.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 py-1 text-muted-foreground hover:text-foreground transition-colors"
+          class="inline-flex items-center gap-1.5 py-2.5 min-h-[44px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label="LinkedIn"
         >
           <Icon name="linkedin" size={16} />
@@ -127,7 +133,7 @@ const links = [
         </a>
         <a
           href={`mailto:${PERSONAL_INFO.email}`}
-          class="inline-flex items-center gap-1.5 py-1 text-muted-foreground hover:text-foreground transition-colors"
+          class="inline-flex items-center gap-1.5 py-2.5 min-h-[44px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label="Enviar email"
         >
           <Icon name="mail" size={16} />

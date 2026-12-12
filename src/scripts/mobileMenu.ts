@@ -1,17 +1,37 @@
 /**
- * Indica si los escuchadores de eventos globales para el menú móvil ya fueron registrados
- * en el documento actual. Evita duplicidad de escuchadores en navegaciones SPA/HMR.
+ * Control del menú móvil fullscreen con gestión de foco modal (WAI-ARIA),
+ * prevención de condiciones de carrera y compatibilidad con Astro ClientRouter.
  */
 let listenersAdded = false;
+let closeTimer: ReturnType<typeof setTimeout> | null = null;
 
-/**
- * Desliza y muestra el panel del menú móvil agregando clases de animación,
- * actualiza los atributos de accesibilidad y deshabilita el scroll del cuerpo de la página.
- */
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) => el.offsetParent !== null
+  );
+}
+
+function isMenuOpen(): boolean {
+  const btn = document.getElementById('mobile-menu-btn');
+  return btn?.getAttribute('aria-expanded') === 'true';
+}
+
 function openMenu(): void {
   const btn = document.getElementById('mobile-menu-btn');
   const overlay = document.getElementById('mobile-menu-overlay');
   if (!btn || !overlay) return;
+
+  if (closeTimer !== null) {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
 
   overlay.removeAttribute('inert');
   overlay.setAttribute('aria-hidden', 'false');
@@ -23,17 +43,26 @@ function openMenu(): void {
   overlay.querySelector('[data-menu-backdrop]')?.classList.add('opacity-100');
   btn.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
+
+  requestAnimationFrame(() => {
+    const closeBtn = document.getElementById('mobile-menu-close');
+    if (closeBtn) {
+      closeBtn.focus();
+    } else {
+      getFocusableElements(overlay)[0]?.focus();
+    }
+  });
 }
 
-/**
- * Contrae y oculta el panel del menú móvil mediante clases de transición CSS,
- * libera el foco interno antes de ocultar para cumplir WAI-ARIA (`aria-hidden` + `inert`),
- * restaura el scroll de la página y deshabilita la interacción con el overlay.
- */
 function closeMenu(restoreFocusToTrigger = false): void {
   const btn = document.getElementById('mobile-menu-btn');
   const overlay = document.getElementById('mobile-menu-overlay');
   if (!btn || !overlay) return;
+
+  if (closeTimer !== null) {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
 
   // Evitar que un descendiente conserve el foco al aplicar aria-hidden="true"
   const activeEl = document.activeElement as HTMLElement | null;
@@ -54,21 +83,22 @@ function closeMenu(restoreFocusToTrigger = false): void {
   btn.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
 
-  // Deshabilitar pointer-events después de la animación de cierre (300ms)
-  setTimeout(() => {
-    const overlay2 = document.getElementById('mobile-menu-overlay');
-    if (overlay2) {
-      overlay2.classList.remove('pointer-events-auto');
-      overlay2.classList.add('pointer-events-none');
+  const disablePointerEvents = () => {
+    const currentOverlay = document.getElementById('mobile-menu-overlay');
+    if (currentOverlay && currentOverlay.getAttribute('aria-hidden') === 'true') {
+      currentOverlay.classList.remove('pointer-events-auto');
+      currentOverlay.classList.add('pointer-events-none');
     }
-  }, 300);
+    closeTimer = null;
+  };
+
+  if (prefersReducedMotion()) {
+    disablePointerEvents();
+  } else {
+    closeTimer = setTimeout(disablePointerEvents, 300);
+  }
 }
 
-/**
- * Inicializa los controladores de eventos globales en el `document` para manejar
- * la interacción interactiva (clicks y presionar Escape) asociada con el menú móvil.
- * Esta función es segura para invocarse múltiples veces ya que cuenta con un control de ejecución.
- */
 export function initMobileMenu(): void {
   if (listenersAdded) return;
 
@@ -76,56 +106,98 @@ export function initMobileMenu(): void {
     const target = e.target as HTMLElement | null;
     if (!target) return;
 
-    // Abrir menú al hacer click en el botón de hamburguesa
     if (target.closest('#mobile-menu-btn')) {
       openMenu();
       return;
     }
 
-    // Cerrar menú con el botón de cerrar (devolviendo foco al botón disparador)
     if (target.closest('#mobile-menu-close')) {
       closeMenu(true);
       return;
     }
 
-    // Cerrar menú haciendo click en el backdrop oscuro
     if (target.closest('[data-menu-backdrop]')) {
       closeMenu(true);
       return;
     }
 
-    // Cerrar menú al hacer click en un enlace de navegación
-    if (target.closest('#mobile-menu-overlay nav a')) {
-      const link = target.closest('#mobile-menu-overlay nav a') as HTMLAnchorElement | null;
-      const href = link?.getAttribute('href');
+    // Cubre tanto los enlaces del <nav> como el enlace del logo en la cabecera del overlay
+    const link = target.closest('#mobile-menu-overlay a[href]') as HTMLAnchorElement | null;
+    if (link) {
+      const href = link.getAttribute('href');
+      const isExternal =
+        link.target === '_blank' ||
+        !href ||
+        href.startsWith('http://') ||
+        href.startsWith('https://') ||
+        href.startsWith('mailto:');
 
-      if (href) {
+      if (isExternal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        closeMenu(false);
+        return;
+      }
+
+      e.preventDefault();
+      const targetPath = new URL(href, window.location.origin).pathname.replace(/\/$/, '') || '/';
+      const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+
+      if (targetPath === currentPath) {
+        closeMenu(true);
+        return;
+      }
+
+      closeMenu(false);
+      const delay = prefersReducedMotion() ? 0 : 300;
+      setTimeout(() => {
+        import('astro:transitions/client')
+          .then(({ navigate }) => {
+            navigate(href);
+          })
+          .catch(() => {
+            window.location.href = href;
+          });
+      }, delay);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!isMenuOpen()) return;
+
+    if (e.key === 'Escape') {
+      closeMenu(true);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const overlay = document.getElementById('mobile-menu-overlay');
+      if (!overlay) return;
+
+      const focusable = getFocusableElements(overlay);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (e.shiftKey) {
+        if (!active || active === first || !overlay.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !overlay.contains(active)) {
         e.preventDefault();
-        closeMenu(false);
-
-        setTimeout(() => {
-          import('astro:transitions/client')
-            .then(({ navigate }) => {
-              navigate(href);
-            })
-            .catch(() => {
-              window.location.href = href;
-            });
-        }, 300);
-      } else {
-        closeMenu(false);
+        first.focus();
       }
     }
   });
 
-  // Cerrar menú al presionar la tecla Escape si se encuentra desplegado
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const btn = document.getElementById('mobile-menu-btn');
-      if (btn && btn.getAttribute('aria-expanded') === 'true') {
-        closeMenu(true);
-      }
+  // Garantiza liberar el scroll si el usuario navega con el historial mientras el menú está abierto
+  document.addEventListener('astro:before-preparation', () => {
+    if (closeTimer !== null) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
     }
+    document.body.style.overflow = '';
   });
 
   listenersAdded = true;
