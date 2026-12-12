@@ -19,7 +19,7 @@ La propuesta de valor diferencial es el enfoque **de punta a punta**: desde el r
 
 | Capa | Tecnología | Versión |
 |---|---|---|
-| Framework web | [Astro](https://astro.build/) | 6.x (SSG) |
+| Framework web | [Astro](https://astro.build/) | 7.x (SSG) |
 | Estilos | [Tailwind CSS](https://tailwindcss.com/) | v4 |
 | Gestor de paquetes | pnpm | 11.x |
 | Lenguaje de tipado | TypeScript | 6.x |

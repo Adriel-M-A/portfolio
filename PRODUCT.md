@@ -28,7 +28,7 @@ El visitante recorre el portafolio en escritorio o móvil buscando validar rápi
 
 ## Capabilities and Constraints
 
-- **Generación estática (SSG) con Astro 6 y Tailwind CSS v4:** Cero JavaScript innecesario en cliente, navegación fluida con `<ClientRouter />`.
+- **Generación estática (SSG) con Astro 7 y Tailwind CSS v4:** Cero JavaScript innecesario en cliente, navegación fluida con `<ClientRouter />`.
 - **Privacidad de contacto:** Nunca incluir número de teléfono ni WhatsApp en ningún lugar del sitio; únicamente Email (`adriel.agustin.montes@gmail.com`), LinkedIn y GitHub.
 - **Tono de redacción:** Primera persona, directo, sobrio y técnico. Sin lenguaje emocional o entusiasta exagerado, sin guiones largos (`—`), y sin rotular experiencias laborales como "Pasantía".
 - **Sistema de iconos:** SVGs inline mediante `<Icon />`, sin librerías de fuentes externas.

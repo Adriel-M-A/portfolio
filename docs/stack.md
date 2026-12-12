@@ -4,9 +4,9 @@ Detalle de todas las herramientas, librerías y configuraciones utilizadas para 
 
 ---
 
-## Framework: Astro 6 (SSG)
+## Framework: Astro 7 (SSG)
 
-El portafolio está construido sobre **Astro 6.x** en modo Static Site Generation (SSG). Astro elimina todo JavaScript innecesario durante la compilación y entrega únicamente HTML semántico y CSS optimizado al cliente.
+El portafolio está construido sobre **Astro 7.x** en modo Static Site Generation (SSG). Astro elimina todo JavaScript innecesario durante la compilación y entrega únicamente HTML semántico y CSS optimizado al cliente.
 
 **Características de Astro utilizadas:**
 - `<ClientRouter />` — navegación SPA suave entre páginas sin recarga completa.
@@ -135,7 +135,7 @@ El build aplica un pipeline completo de optimización:
 
 El sitio se despliega en **Vercel** de forma automática desde la rama `main`. El output es 100% estático (`./dist/`), sin funciones serverless.
 
-La versión de Node requerida es `>=22.0.0` (declarada en `package.json` bajo `engines`).
+La versión de Node requerida es `>=22.23.4` (declarada en `package.json` bajo `engines`).
 
 ---
 
