@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Badge from '../components/ui/Badge.astro';
 import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
 import { getCollection, render } from 'astro:content';
 import { getTechnologiesByCategory } from '../constants/technologies';
 import { PERSONAL_INFO } from '../constants';
@@ -196,6 +197,27 @@ const {
 				</div>
 			</div>
 		</section>
+		<!-- Cierre y canales -->
+		<aside class="portfolio-section pb-0" aria-label="Continuar navegando">
+			<div class="bg-card border border-border p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+				<div class="min-w-0">
+					<span class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block mb-1">
+						Siguiente paso
+					</span>
+					<p class="text-sm md:text-base text-foreground font-medium">
+						Revisá los sistemas en producción o escribime directamente para conversar.
+					</p>
+				</div>
+				<div class="flex flex-wrap items-center gap-3 shrink-0">
+					<Button href="/proyectos" variant="outline" size="sm">
+						Ver proyectos
+					</Button>
+					<Button href="/contacto" variant="primary" size="sm">
+						Contacto
+					</Button>
+				</div>
+			</div>
+		</aside>
 	</main>
 </Layout>
 
