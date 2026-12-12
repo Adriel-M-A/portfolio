@@ -63,78 +63,100 @@ const filterBtnClass =
     const filterTabsContainer = document.getElementById("filter-tabs");
     if (!filterTabsContainer) return;
 
-    const buttons = filterTabsContainer.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+    const buttons = Array.from(
+      filterTabsContainer.querySelectorAll<HTMLButtonElement>("button[data-filter]")
+    );
     const cards = document.querySelectorAll<HTMLElement>(".project-card");
     const statusEl = document.getElementById("filter-status");
+
+    const applyFilter = (filter: string, options: { animate: boolean; updateUrl: boolean; announce: boolean }) => {
+      const { animate, updateUrl, announce } = options;
+      const reducedMotion = !animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      buttons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === filter ? "true" : "false");
+      });
+
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const category = card.getAttribute("data-category");
+
+        const prevTimeout = filterTimeouts.get(card);
+        if (prevTimeout) {
+          clearTimeout(prevTimeout);
+          filterTimeouts.delete(card);
+        }
+
+        if (filter === "Todos" || category === filter) {
+          visibleCount++;
+          if (reducedMotion) {
+            card.classList.remove("hidden");
+            card.style.opacity = "";
+            card.style.transform = "";
+            return;
+          }
+
+          if (card.classList.contains("hidden")) {
+            card.classList.remove("hidden");
+            card.style.opacity = "0";
+            card.style.transform = "scale(0.95)";
+          }
+          requestAnimationFrame(() => {
+            void card.offsetHeight;
+            card.style.opacity = "1";
+            card.style.transform = "scale(1)";
+          });
+        } else {
+          if (reducedMotion) {
+            card.classList.add("hidden");
+            card.style.opacity = "";
+            card.style.transform = "";
+            return;
+          }
+
+          card.style.opacity = "0";
+          card.style.transform = "scale(0.95)";
+
+          const timeoutId = setTimeout(() => {
+            card.classList.add("hidden");
+            filterTimeouts.delete(card);
+          }, 300);
+          filterTimeouts.set(card, timeoutId);
+        }
+      });
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (filter === "Todos") {
+          url.searchParams.delete("categoria");
+        } else {
+          url.searchParams.set("categoria", filter);
+        }
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+
+      if (announce && statusEl) {
+        statusEl.textContent =
+          filter === "Todos"
+            ? `Mostrando todos los proyectos (${visibleCount})`
+            : `Mostrando ${visibleCount} ${visibleCount === 1 ? "proyecto" : "proyectos"} en ${filter}`;
+      }
+    };
 
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         const filter = button.getAttribute("data-filter");
         if (!filter) return;
-
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        buttons.forEach((btn) => {
-          btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
-        });
-
-        let visibleCount = 0;
-
-        cards.forEach((card) => {
-          const category = card.getAttribute("data-category");
-
-          const prevTimeout = filterTimeouts.get(card);
-          if (prevTimeout) {
-            clearTimeout(prevTimeout);
-            filterTimeouts.delete(card);
-          }
-
-          if (filter === "Todos" || category === filter) {
-            visibleCount++;
-            if (reducedMotion) {
-              card.classList.remove("hidden");
-              card.style.opacity = "";
-              card.style.transform = "";
-              return;
-            }
-
-            if (card.classList.contains("hidden")) {
-              card.classList.remove("hidden");
-              card.style.opacity = "0";
-              card.style.transform = "scale(0.95)";
-            }
-            requestAnimationFrame(() => {
-              void card.offsetHeight;
-              card.style.opacity = "1";
-              card.style.transform = "scale(1)";
-            });
-          } else {
-            if (reducedMotion) {
-              card.classList.add("hidden");
-              card.style.opacity = "";
-              card.style.transform = "";
-              return;
-            }
-
-            card.style.opacity = "0";
-            card.style.transform = "scale(0.95)";
-
-            const timeoutId = setTimeout(() => {
-              card.classList.add("hidden");
-              filterTimeouts.delete(card);
-            }, 300);
-            filterTimeouts.set(card, timeoutId);
-          }
-        });
-
-        if (statusEl) {
-          statusEl.textContent =
-            filter === "Todos"
-              ? `Mostrando todos los proyectos (${visibleCount})`
-              : `Mostrando ${visibleCount} ${visibleCount === 1 ? "proyecto" : "proyectos"} en ${filter}`;
-        }
+        applyFilter(filter, { animate: true, updateUrl: true, announce: true });
       });
     });
+
+    // Restaurar filtro inicial desde ?categoria= si coincide con una categoría válida
+    const initialCategory = new URLSearchParams(window.location.search).get("categoria");
+    if (initialCategory && buttons.some((b) => b.getAttribute("data-filter") === initialCategory)) {
+      applyFilter(initialCategory, { animate: false, updateUrl: false, announce: false });
+    }
   }
 
   document.addEventListener("astro:page-load", initFilters);
