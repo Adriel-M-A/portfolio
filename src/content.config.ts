@@ -77,8 +77,6 @@ export const collections = {
       desde: z.string(),
       /** Fecha o año de finalización del puesto (o "Presente") */
       hasta: z.string(),
-      /** Ciudad o modalidad geográfica (ej: "Trelew (Remoto)") */
-      ubicacion: z.string(),
     }),
   }),
 };

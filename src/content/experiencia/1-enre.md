@@ -5,7 +5,6 @@ rol: "Analista Funcional, Soporte IT y Desarrollador de Software"
 tipo: ""
 desde: "2023"
 hasta: "2025"
-ubicacion: ""
 ---
 
 - Diseñé e implementé un sistema en red de trazabilidad de expedientes en C# (WinForms) y PostgreSQL estructurado en arquitectura en capas (presentación, lógica de negocio y persistencia), utilizado por más de 30 profesionales de áreas legales, contables y técnicas.
