@@ -40,7 +40,7 @@ const filterBtnClass =
           <button
             type="button"
             aria-pressed={idx === 0 ? "true" : "false"}
-            data-filter={cat.label}
+            data-filter={cat.label} data-ga-event="project_filter"
             class={filterBtnClass}
           >
             {cat.label} ({cat.count})

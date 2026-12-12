@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import MobileMenuOverlay from "../components/MobileMenuOverlay.astro";
+import Analytics from "../components/Analytics.astro";
 import { PERSONAL_INFO } from "../constants";
 import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
@@ -78,6 +79,7 @@ const robotsContent = noindex ? "noindex, follow" : "index, follow";
 		<Font cssVariable="--font-ibm-plex-sans" preload />
 		<Font cssVariable="--font-jetbrains-mono" preload />
 		<ClientRouter />
+		<Analytics />
 
 		<!-- SEO -->
 		<title>{title}</title>

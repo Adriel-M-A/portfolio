@@ -49,6 +49,9 @@ const githubDisplay = githubUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$
             <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
               <Button
                 href={`mailto:${email}`}
+                data-ga-event="contact_click"
+                data-ga-channel="email"
+                data-ga-location="contacto"
                 variant="primary"
                 size="sm"
                 class="py-2 grow sm:grow-0 gap-1.5"
@@ -57,6 +60,9 @@ const githubDisplay = githubUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$
               </Button>
               <Button
                 id="copy-email-btn"
+                data-ga-event="contact_click"
+                data-ga-channel="copy_email"
+                data-ga-location="contacto"
                 type="button"
                 variant="outline"
                 size="sm"
@@ -98,6 +104,9 @@ const githubDisplay = githubUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$
             </div>
             <Button
               href={linkedinUrl}
+              data-ga-event="contact_click"
+              data-ga-channel="linkedin"
+              data-ga-location="contacto"
               target="_blank"
               rel="noopener noreferrer"
               variant="outline"
@@ -130,6 +139,9 @@ const githubDisplay = githubUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$
             </div>
             <Button
               href={githubUrl}
+              data-ga-event="contact_click"
+              data-ga-channel="github"
+              data-ga-location="contacto"
               target="_blank"
               rel="noopener noreferrer"
               variant="outline"

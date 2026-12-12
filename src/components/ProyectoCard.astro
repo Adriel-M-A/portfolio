@@ -82,7 +82,7 @@ const cardTechs = allTechs.slice(0, 4);
             target="_blank"
             rel="noopener noreferrer"
             class="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5 py-2 min-h-[40px] sm:min-h-0 sm:py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            aria-label={`Repositorio público de ${title}`}
+            aria-label={`Repositorio público de ${title}`} data-ga-event="project_outbound_click" data-ga-project={id} data-ga-link-type="repo"
           >
             <Icon name="github" size={14} />
             <span>repo</span>
@@ -94,7 +94,7 @@ const cardTechs = allTechs.slice(0, 4);
             target="_blank"
             rel="noopener noreferrer"
             class="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5 py-2 min-h-[40px] sm:min-h-0 sm:py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            aria-label={`Demo online de ${title}`}
+            aria-label={`Demo online de ${title}`} data-ga-event="project_outbound_click" data-ga-project={id} data-ga-link-type="demo"
           >
             <Icon name="external-link" size={14} />
             <span>demo</span>
