@@ -3,6 +3,9 @@ order: 2
 featured: false
 title: "Sistema de Reportes de Cooperativas"
 description: "Herramienta de escritorio en Python que automatiza la generación de reportes mensuales a partir de datos de 32 cooperativas eléctricas de la provincia del Chubut."
+contexto: "EPRESP Chubut"
+anio: "2024"
+impacto: "Consolidación de días a < 1 min"
 tecnologias:
   frontend:
     - "Flet"

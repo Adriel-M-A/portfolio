@@ -3,6 +3,9 @@ order: 5
 featured: true
 title: "Techno Fuegos System"
 description: "Aplicación de escritorio a medida en Rust y Tauri para automatizar el cálculo de costos y la emisión de presupuestos en una empresa metalúrgica y de herrería artesanal."
+contexto: "Techno Fuegos"
+anio: "2025"
+impacto: "Presupuestos en < 5 min"
 tecnologias:
   frontend:
     - "React"

@@ -23,6 +23,12 @@ export const collections = {
       title: z.string(),
       /** Resumen corto de los objetivos y alcances */
       description: z.string(),
+      /** Contexto u organización para la cual se construyó */
+      contexto: z.string().optional(),
+      /** Año o período de desarrollo */
+      anio: z.string().optional(),
+      /** Resultado operativo comprobable */
+      impacto: z.string().optional(),
       /** Listado clasificado de stacks y tecnologías utilizadas */
       tecnologias: z.object({
         /** Frameworks, librerías de componentes o utilidades de cliente */

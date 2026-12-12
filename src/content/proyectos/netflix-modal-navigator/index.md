@@ -3,6 +3,9 @@ order: 6
 featured: false
 title: "Netflix Modal Navigator"
 description: "Extensión de Chrome que soluciona la navegación entre recomendaciones del modal de detalles de Netflix, inyectando un botón nativo que carga títulos similares sin disparar la reproducción automática."
+contexto: "Proyecto personal"
+anio: "2025"
+impacto: "Extensión Chrome Manifest V3"
 tecnologias:
   frontend:
     - "JavaScript"

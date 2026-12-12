@@ -3,6 +3,9 @@ order: 3
 featured: true
 title: "Sistema POS para Control de Ventas"
 description: "Aplicación de escritorio offline para punto de venta en producción real en Elixir Helados, con facturación rápida, inventario híbrido, canales de venta y cierres de caja."
+contexto: "Elixir Helados"
+anio: "2025"
+impacto: "En uso diario en mostrador"
 tecnologias:
   frontend:
     - "TypeScript"

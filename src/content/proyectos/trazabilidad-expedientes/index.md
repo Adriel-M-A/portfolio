@@ -3,6 +3,9 @@ order: 1
 featured: true
 title: "Sistema de Trazabilidad de Expedientes"
 description: "Aplicación interna en red desarrollada para el EPRESP Chubut que permite controlar la ubicación, circulación y custodia de expedientes físicos dentro de la institución."
+contexto: "EPRESP Chubut"
+anio: "2024"
+impacto: "+30 puestos en red local"
 tecnologias:
   frontend:
     - "WinForms"

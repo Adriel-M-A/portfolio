@@ -3,6 +3,9 @@ order: 4
 featured: false
 title: "Sistema de Ventas para Comercios Locales"
 description: "Aplicación de escritorio desarrollada para pequeños comercios y quioscos, enfocada en registrar ventas, controlar stock y generar reportes de forma simple, rápida y completamente offline."
+contexto: "Comercio local"
+anio: "2025"
+impacto: "En producción (offline)"
 tecnologias:
   frontend:
     - "JavaScript"
