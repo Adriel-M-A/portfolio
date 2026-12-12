@@ -5,7 +5,7 @@ import Hero from "../components/Hero.astro";
 import Badge from "../components/ui/Badge.astro";
 import SchemaPersonLD from "../components/SchemaPersonLD.astro";
 import { getCollection } from "astro:content";
-import { TOP_TECHNOLOGIES } from "../constants/technologies";
+import { getTopTechnologies } from "../constants/technologies";
 import { PERSONAL_INFO } from "../constants";
 
 const proyectosEntries = await getCollection("proyectos");
@@ -13,7 +13,7 @@ proyectosEntries.sort((a, b) => a.data.order - b.data.order);
 const featuredEntries = proyectosEntries.filter((p) => p.data.featured);
 const proyectosDestacados = featuredEntries.length > 0 ? featuredEntries.slice(0, 3) : proyectosEntries.slice(0, 3);
 
-const maxTechs = TOP_TECHNOLOGIES.slice(0, 20);
+const maxTechs = getTopTechnologies(proyectosEntries).slice(0, 20);
 ---
 
 <Layout title={`${PERSONAL_INFO.fullName} | ${PERSONAL_INFO.jobTitle}`}>
@@ -26,7 +26,7 @@ const maxTechs = TOP_TECHNOLOGIES.slice(0, 20);
 			<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
 				<h2>Tecnologías</h2>
 				<a
-					href="/sobreMi"
+					href="/sobre-mi"
 					class="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors duration-200 inline-flex items-center gap-1.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 				>
 					<span>Perfil y stack completo</span>
