@@ -68,7 +68,7 @@ Archivos Markdown ordenados cronológicamente con los datos de cada puesto:
 ## Canales de Conversión
 
 - **Email:** `adriel.agustin.montes@gmail.com`
-- **LinkedIn:** [Adriel Agustín Montes](https://www.linkedin.com/in/adriel-agustin-montes-66460b202/)
+- **LinkedIn:** [Adriel Agustín Montes](https://www.linkedin.com/in/adriel-agustin-montes/)
 - **GitHub:** [@Adriel-M-A](https://github.com/Adriel-M-A)
 - **Sitio en producción:** https://montesadriel.vercel.app
 

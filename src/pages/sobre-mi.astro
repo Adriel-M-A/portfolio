@@ -3,17 +3,20 @@ import Layout from '../layouts/Layout.astro';
 import Badge from '../components/ui/Badge.astro';
 import Icon from '../components/ui/Icon.astro';
 import { getCollection, render } from 'astro:content';
-import { TECHNOLOGIES_BY_CATEGORY } from '../constants/technologies';
+import { getTechnologiesByCategory } from '../constants/technologies';
 import { PERSONAL_INFO } from '../constants';
 
-const experienciaEntries = await getCollection('experiencia');
+const [experienciaEntries, proyectosEntries] = await Promise.all([
+  getCollection('experiencia'),
+  getCollection('proyectos'),
+]);
 experienciaEntries.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 
 const {
   frontend: sortedFrontend,
   backend: sortedBackend,
   herramientas: sortedHerramientas
-} = TECHNOLOGIES_BY_CATEGORY;
+} = getTechnologiesByCategory(proyectosEntries);
 ---
 
 <Layout title={`Sobre mí | ${PERSONAL_INFO.fullName}`}>

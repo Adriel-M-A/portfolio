@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/sobreMi",
+      "destination": "/sobre-mi",
+      "statusCode": 301
+    },
+    {
       "source": "/proyectos/1-trazabilidad-expedientes",
       "destination": "/proyectos/trazabilidad-expedientes",
       "statusCode": 301

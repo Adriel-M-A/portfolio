@@ -80,7 +80,7 @@ pnpm check      # Diagnóstico TypeScript en archivos .astro
 pnpm sync       # Regenera tipos de colecciones en .astro/types.d.ts
 ```
 
-Configurado en `pnpm-workspace.yaml` con permisos de build explícitos para `esbuild` y `sharp`.
+Configurado en `pnpm-workspace.yaml` con `allowBuilds` explícito para `esbuild` y `sharp`.
 
 ---
 
@@ -135,7 +135,7 @@ El build aplica un pipeline completo de optimización:
 
 El sitio se despliega en **Vercel** de forma automática desde la rama `main`. El output es 100% estático (`./dist/`), sin funciones serverless.
 
-La versión de Node requerida es `22.x` (declarada en `package.json` bajo `engines`).
+La versión de Node requerida es `>=22.0.0` (declarada en `package.json` bajo `engines`).
 
 ---
 
