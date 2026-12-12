@@ -10,6 +10,9 @@ interface Props {
 	title?: string;
 	description?: string;
 	ogImage?: string;
+	ogImageWidth?: number;
+	ogImageHeight?: number;
+	noindex?: boolean;
 }
 
 const defaultDescription =
@@ -20,6 +23,9 @@ const {
 	title = `${PERSONAL_INFO.fullName} | ${PERSONAL_INFO.jobTitle}`,
 	description = defaultDescription,
 	ogImage = "/og-image.png",
+	ogImageWidth = 1200,
+	ogImageHeight = 630,
+	noindex = false,
 } = Astro.props;
 
 if (!Astro.site) {
@@ -29,6 +35,7 @@ if (!Astro.site) {
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, Astro.site).href;
 const ogType = Astro.url.pathname === "/" ? "profile" : "website";
+const robotsContent = noindex ? "noindex, follow" : "index, follow";
 ---
 
 <!doctype html>
@@ -37,12 +44,12 @@ const ogType = Astro.url.pathname === "/" ? "profile" : "website";
 		<meta charset="UTF-8" />
 		<script is:inline>
 			const getTheme = () => {
-				if (
-					typeof localStorage !== "undefined" &&
-					localStorage.getItem("theme")
-				) {
-					return localStorage.getItem("theme");
-				}
+				try {
+					if (typeof localStorage !== "undefined") {
+						const saved = localStorage.getItem("theme");
+						if (saved) return saved;
+					}
+				} catch {}
 				if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
 					return "dark";
 				}
@@ -61,7 +68,7 @@ const ogType = Astro.url.pathname === "/" ? "profile" : "website";
 			applyTheme();
 			document.addEventListener("astro:after-swap", applyTheme);
 		</script>
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/logo-dark.svg" media="(prefers-color-scheme: light)" />
 		<link rel="icon" type="image/svg+xml" href="/logo-white.svg" media="(prefers-color-scheme: dark)" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
@@ -69,7 +76,7 @@ const ogType = Astro.url.pathname === "/" ? "profile" : "website";
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
 			rel="stylesheet"
 		/>
 		<ClientRouter />
@@ -77,8 +84,8 @@ const ogType = Astro.url.pathname === "/" ? "profile" : "website";
 		<!-- SEO -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalUrl} />
-		<meta name="robots" content="index, follow" />
+		{!noindex && <link rel="canonical" href={canonicalUrl} />}
+		<meta name="robots" content={robotsContent} />
 
 		<!-- Open Graph -->
 		<meta property="og:title" content={title} />
@@ -88,9 +95,9 @@ const ogType = Astro.url.pathname === "/" ? "profile" : "website";
 		<meta property="og:site_name" content={siteName} />
 		<meta property="og:image" content={ogImageUrl} />
 		<meta property="og:image:alt" content={title} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:locale" content="es_ES" />
+		<meta property="og:image:width" content={String(ogImageWidth)} />
+		<meta property="og:image:height" content={String(ogImageHeight)} />
+		<meta property="og:locale" content="es_AR" />
 
 		<!-- Twitter / X -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -99,12 +106,18 @@ const ogType = Astro.url.pathname === "/" ? "profile" : "website";
 		<meta name="twitter:image" content={ogImageUrl} />
 	</head>
 	<body
-		class="relative antialiased min-h-screen flex flex-col bg-background text-primary selection:bg-foreground selection:text-background"
+		class="relative antialiased min-h-dvh flex flex-col bg-background text-foreground"
 	>
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:font-mono focus:text-xs focus:outline-2 focus:outline-offset-2 focus:outline-ring"
+		>
+			Saltar al contenido principal
+		</a>
+
 		<!-- Grilla arquitectónica monocromática de fondo (fija y sutil en ambos temas) -->
-		<!-- [Convención Tailwind v4] Se usan valores arbitrarios para linear-gradient, bg-size y mask-image para el tramado técnico -->
 		<div
-			class="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_65%_at_50%_20%,#000_40%,transparent_100%)] opacity-35 dark:opacity-25"
+			class="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_80%_65%_at_50%_20%,#000_40%,transparent_100%)] opacity-35 dark:opacity-25"
 			aria-hidden="true"
 		></div>
 

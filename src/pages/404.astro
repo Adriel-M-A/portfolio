@@ -5,37 +5,32 @@ import Icon from "../components/ui/Icon.astro";
 import { PERSONAL_INFO } from "../constants";
 ---
 
-<Layout title={`Página no encontrada | ${PERSONAL_INFO.fullName}`} description="La página que buscas no existe. Vuelve al inicio del portafolio.">
-  <!-- [Convención Tailwind v4] min-h-[75vh] se utiliza por diseño para centrar el bloque en el viewport sin ocupar la pantalla completa -->
-  <main class="relative min-h-[75vh] flex flex-col items-center justify-center px-6 py-16 text-center overflow-hidden">
-    <!-- Decorative glitchy/3D 404 -->
-    <!-- [Convención Tailwind v4] Se usan text-[9rem] y md:text-[14rem] por requerir un tamaño de fuente gigante específico fuera de la escala estándar de Tailwind -->
-    <div class="relative font-extrabold text-[9rem] md:text-[14rem] leading-none tracking-tighter select-none mb-6">
-      <span class="absolute top-2.5 left-2.5 text-muted-foreground/20" aria-hidden="true">404</span>
-      <span class="absolute top-1.5 left-1.5 text-border" aria-hidden="true">404</span>
-      <span class="relative text-foreground">404</span>
-    </div>
-
-    <!-- Heading -->
-    <h1 class="text-xl md:text-2xl font-bold tracking-wider uppercase text-foreground mb-4 max-w-2xl">
-      Parece que te has perdido en el código
-    </h1>
-
-    <!-- Description -->
-    <p class="text-base text-muted-foreground max-w-lg mb-10 leading-relaxed">
-      La página que buscas no existe o ha sido movida a una dimensión paralela.
-      Verifica la URL o utiliza los enlaces de navegación para volver a terreno conocido.
+<Layout
+  title={`Página no encontrada | ${PERSONAL_INFO.fullName}`}
+  description="La ruta solicitada no existe en este portafolio."
+  noindex={true}
+>
+  <main id="main-content" class="relative min-h-[75dvh] flex flex-col items-center justify-center px-6 py-16 text-center">
+    <p class="font-mono text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight text-foreground select-none mb-6" aria-hidden="true">
+      404
     </p>
 
-    <!-- Buttons -->
+    <h1 class="text-xl md:text-2xl font-bold tracking-tight text-foreground mb-4 max-w-xl">
+      Página no encontrada
+    </h1>
+
+    <p class="text-base text-muted-foreground max-w-md mb-10 leading-relaxed">
+      La ruta que buscás no existe o fue movida. Podés volver al inicio o ir directo al listado de proyectos.
+    </p>
+
     <div class="flex flex-col sm:flex-row items-center gap-4">
-      <Button href="/" variant="primary" size="lg" class="gap-2 w-full sm:w-auto font-mono uppercase tracking-wider">
+      <Button href="/" variant="primary" size="lg" class="gap-2 w-full sm:w-auto">
         <Icon name="home" size={18} />
-        Volver al Inicio
+        Volver al inicio
       </Button>
-      <Button href="/proyectos" variant="outline" size="lg" class="gap-2 w-full sm:w-auto font-mono uppercase tracking-wider">
+      <Button href="/proyectos" variant="outline" size="lg" class="gap-2 w-full sm:w-auto">
         <Icon name="terminal" size={18} />
-        Ver Proyectos
+        Ver proyectos
       </Button>
     </div>
   </main>
