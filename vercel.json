@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/proyectos/1-trazabilidad-expedientes",
+      "destination": "/proyectos/trazabilidad-expedientes",
+      "statusCode": 301
+    },
+    {
+      "source": "/proyectos/2-reportes-cooperativas",
+      "destination": "/proyectos/reportes-cooperativas",
+      "statusCode": 301
+    },
+    {
+      "source": "/proyectos/3-sistema-pos",
+      "destination": "/proyectos/sistema-pos",
+      "statusCode": 301
+    },
+    {
+      "source": "/proyectos/4-sistema-pos-tauri",
+      "destination": "/proyectos/sistema-pos-tauri",
+      "statusCode": 301
+    },
+    {
+      "source": "/proyectos/5-techno-fuegos",
+      "destination": "/proyectos/techno-fuegos",
+      "statusCode": 301
+    },
+    {
+      "source": "/proyectos/6-netflix-modal-navigator",
+      "destination": "/proyectos/netflix-modal-navigator",
+      "statusCode": 301
+    }
+  ]
+}

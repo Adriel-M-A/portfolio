@@ -9,15 +9,16 @@ import { TOP_TECHNOLOGIES } from "../constants/technologies";
 import { PERSONAL_INFO } from "../constants";
 
 const proyectosEntries = await getCollection("proyectos");
-proyectosEntries.sort((a, b) => a.id.localeCompare(b.id));
-const proyectosDestacados = proyectosEntries.slice(0, 3);
+proyectosEntries.sort((a, b) => a.data.order - b.data.order);
+const featuredEntries = proyectosEntries.filter((p) => p.data.featured);
+const proyectosDestacados = featuredEntries.length > 0 ? featuredEntries.slice(0, 3) : proyectosEntries.slice(0, 3);
 
 const maxTechs = TOP_TECHNOLOGIES.slice(0, 20);
 ---
 
 <Layout title={`${PERSONAL_INFO.fullName} | ${PERSONAL_INFO.jobTitle}`}>
 	<SchemaPersonLD />
-	<main class="max-w-6xl mx-auto px-6">
+	<main id="main-content" class="max-w-6xl mx-auto px-6">
 		<Hero />
 
 		<!-- Tecnologías -->
@@ -66,7 +67,7 @@ const maxTechs = TOP_TECHNOLOGIES.slice(0, 20);
 				</a>
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 				{
 					proyectosDestacados.map((proyecto) => (
 						<ProyectoCard proyecto={proyecto} headingLevel="h3" />

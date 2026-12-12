@@ -2,10 +2,13 @@
 import Icon from "./ui/Icon.astro";
 import Button from "./ui/Button.astro";
 import { PERSONAL_INFO } from "../constants";
+
+const githubHandle = PERSONAL_INFO.github.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "");
+const linkedinHandle = PERSONAL_INFO.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, "").replace(/\/$/, "");
 ---
 
 <section
-  class="min-h-[60vh] w-full flex flex-col justify-center py-16 md:py-24"
+  class="min-h-[60dvh] w-full flex flex-col justify-center py-16 md:py-24"
 >
   <div class="max-w-3xl flex flex-col items-start gap-6">
     <!-- Presentación principal -->
@@ -35,22 +38,22 @@ import { PERSONAL_INFO } from "../constants";
         href={PERSONAL_INFO.github}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        class="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         aria-label="GitHub"
       >
         <Icon name="github" size={18} />
-        <span>Adriel-M-A</span>
+        <span>{githubHandle}</span>
       </a>
       <span class="text-border select-none" aria-hidden="true">/</span>
       <a
         href={PERSONAL_INFO.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        class="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         aria-label="LinkedIn"
       >
         <Icon name="linkedin" size={18} />
-        <span>adriel-agustin-montes</span>
+        <span>{linkedinHandle}</span>
       </a>
     </div>
   </div>

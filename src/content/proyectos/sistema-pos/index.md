@@ -1,4 +1,6 @@
 ---
+order: 3
+featured: true
 title: "Sistema POS para Control de Ventas"
 description: "Aplicación de escritorio offline para punto de venta en producción real en Elixir Helados, con facturación rápida, inventario híbrido, canales de venta y cierres de caja."
 tecnologias:
@@ -16,21 +18,20 @@ github: "https://github.com/Adriel-M-A/pos-elixir"
 demo: ""
 cover: "./cover.webp"
 coverAlt: "Interfaz principal del punto de venta (POS) para el inicio de una venta o registro de pedidos"
-imagenes:
-  - "./screenshot-1.webp"
-  - "./screenshot-2.webp"
-  - "./screenshot-3.webp"
-  - "./screenshot-4.webp"
-  - "./screenshot-5.webp"
-  - "./screenshot-6.webp"
-imagenesAlt:
-  - "Pantalla principal del Punto de Venta (POS) con el listado de productos, el carrito de compras, selección de promociones y métodos de pago"
-  - "Historial de ventas con listado de tickets, detalles de transacciones, métodos de pago, filtros por fecha y buscador"
-  - "Administración del catálogo de productos con control de precios por canal de venta, stock disponible, estado y filtros por categoría"
-  - "Vista detallada de un ticket de venta en un panel lateral, mostrando desglose de productos, descuentos aplicados y total facturado"
-  - "Panel de Reportes y Estadísticas con gráficos interactivos de ingresos por hora, métodos de pago y canales de venta"
-  - "Sección inferior de reportes mostrando alertas de bajo stock y el ranking (Top 10) de los productos más vendidos por unidades o por peso"
 categoria: "Escritorio"
+imagenes:
+  - src: "./screenshot-1.webp"
+    alt: "Pantalla principal del Punto de Venta (POS) con el listado de productos, el carrito de compras, selección de promociones y métodos de pago"
+  - src: "./screenshot-2.webp"
+    alt: "Historial de ventas con listado de tickets, detalles de transacciones, métodos de pago, filtros por fecha y buscador"
+  - src: "./screenshot-3.webp"
+    alt: "Administración del catálogo de productos con control de precios por canal de venta, stock disponible, estado y filtros por categoría"
+  - src: "./screenshot-4.webp"
+    alt: "Vista detallada de un ticket de venta en un panel lateral, mostrando desglose de productos, descuentos aplicados y total facturado"
+  - src: "./screenshot-5.webp"
+    alt: "Panel de Reportes y Estadísticas con gráficos interactivos de ingresos por hora, métodos de pago y canales de venta"
+  - src: "./screenshot-6.webp"
+    alt: "Sección inferior de reportes mostrando alertas de bajo stock y el ranking (Top 10) de los productos más vendidos por unidades o por peso"
 ---
 
 ## El problema

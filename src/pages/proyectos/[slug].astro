@@ -28,7 +28,6 @@ const {
 	cover,
 	coverAlt,
 	imagenes,
-	imagenesAlt,
 } = proyecto.data;
 const tecnologias = tecnologiasObj
 	? [
@@ -37,12 +36,15 @@ const tecnologias = tecnologiasObj
 			...tecnologiasObj.herramientas,
 		]
 	: [];
+const coverLabel = coverAlt || `Portada del proyecto ${title}`;
 ---
 
 <Layout
 	title={`${title} | ${PERSONAL_INFO.fullName}`}
 	description={description}
 	ogImage={cover?.src}
+	ogImageWidth={cover?.width}
+	ogImageHeight={cover?.height}
 >
 	<SchemaProjectLD
 		name={title}
@@ -52,7 +54,8 @@ const tecnologias = tecnologiasObj
 		repoUrl={github}
 		demoUrl={demo}
 	/>
-	<main id="project-gallery-group" class="max-w-4xl mx-auto px-6 py-16 md:py-24">
+	<main id="main-content" class="max-w-4xl mx-auto px-6 py-16 md:py-24">
+		<div id="project-gallery-group">
 		<!-- Barra de navegación superior -->
 		<div class="flex items-center mb-10 pb-4 border-b border-border">
 			<a
@@ -87,7 +90,7 @@ const tecnologias = tecnologiasObj
 					github &&
 						github.length > 0 &&
 						(github.toLowerCase() === "privado" ? (
-							<span class="inline-flex items-center gap-2 bg-surface border border-border px-4 py-2 font-mono text-xs md:text-sm font-medium text-muted-foreground cursor-not-allowed">
+							<span class="inline-flex items-center gap-2 bg-surface border border-border px-4 py-2 font-mono text-xs md:text-sm font-medium text-muted-foreground cursor-default">
 								<Icon name="lock" class="w-4 h-4" />
 								Repositorio privado (Uso interno)
 							</span>
@@ -134,15 +137,17 @@ const tecnologias = tecnologiasObj
 								data-pswp-width={cover.width}
 								data-pswp-height={cover.height}
 								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={`Ampliar imagen: ${coverLabel}`}
 								class="block w-full h-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
 							>
 								<Image
 									src={cover}
-									alt={
-										coverAlt || `Portada del proyecto ${title}`
-									}
+									alt={coverAlt ? "" : coverLabel}
 									width={1200}
 									height={675}
+									widths={[640, 1200]}
+									sizes="(max-width: 768px) 100vw, 896px"
 									fetchpriority="high"
 									loading="eager"
 									class="w-full h-full object-cover object-top cursor-zoom-in transition-transform duration-500 ease-out group-hover:scale-[1.01]"
@@ -180,26 +185,30 @@ const tecnologias = tecnologiasObj
 					<h2 class="mb-8">Galería de capturas</h2>
 
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-						{imagenes.map((img, index: number) => {
+						{imagenes.map((item, index: number) => {
 							const altText =
-								imagenesAlt?.[index] ||
+								item.alt ||
 								`Captura ${index + 1} de ${title}`;
 
 							return (
 								<figure class="bg-card border border-border flex flex-col overflow-hidden group transition-colors duration-200 hover:border-foreground/50">
 									<div class="aspect-video bg-surface overflow-hidden">
 										<a
-											href={img.src}
-											data-pswp-width={img.width}
-											data-pswp-height={img.height}
+											href={item.src.src}
+											data-pswp-width={item.src.width}
+											data-pswp-height={item.src.height}
 											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`Ampliar captura: ${altText}`}
 											class="block w-full h-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
 										>
 											<Image
-												src={img}
-												alt={altText}
+												src={item.src}
+												alt=""
 												width={800}
 												height={450}
+												widths={[400, 800]}
+												sizes="(max-width: 640px) 100vw, 440px"
 												class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] cursor-zoom-in"
 											/>
 										</a>
@@ -215,6 +224,7 @@ const tecnologias = tecnologiasObj
 				</section>
 			)
 		}
+		</div>
 
 		<script>
 			import { initLightbox } from "../../scripts/lightbox";

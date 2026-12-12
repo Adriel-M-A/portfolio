@@ -1,4 +1,6 @@
 ---
+order: 5
+featured: true
 title: "Techno Fuegos System"
 description: "Aplicación de escritorio a medida en Rust y Tauri para automatizar el cálculo de costos y la emisión de presupuestos en una empresa metalúrgica y de herrería artesanal."
 tecnologias:
@@ -20,15 +22,14 @@ github: "https://github.com/Adriel-M-A/techno-fuegos-system"
 demo: ""
 cover: "./cover.webp"
 coverAlt: "Interfaz principal del Sistema de Techno Fuegos"
-imagenes:
-  - "./screenshot-1.webp"
-  - "./screenshot-2.webp"
-  - "./screenshot-3.webp"
-imagenesAlt:
-  - "Interfaz principal de creación de presupuesto con plantilla de producto seleccionada y desglose de materiales"
-  - "Visualización del cálculo comercial final con costos de insumos, mano de obra y margen aplicado"
-  - "Panel de configuración del sistema con catálogo de insumos en hierro, empleados, plantillas base y copias de seguridad"
 categoria: "Escritorio"
+imagenes:
+  - src: "./screenshot-1.webp"
+    alt: "Interfaz principal de creación de presupuesto con plantilla de producto seleccionada y desglose de materiales"
+  - src: "./screenshot-2.webp"
+    alt: "Visualización del cálculo comercial final con costos de insumos, mano de obra y margen aplicado"
+  - src: "./screenshot-3.webp"
+    alt: "Panel de configuración del sistema con catálogo de insumos en hierro, empleados, plantillas base y copias de seguridad"
 ---
 
 ## El problema

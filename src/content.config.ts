@@ -15,6 +15,10 @@ export const collections = {
   proyectos: defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/proyectos" }),
     schema: ({ image }) => z.object({
+      /** Posición de ordenamiento explícito en el catálogo */
+      order: z.number().int(),
+      /** Define si el proyecto aparece en la grilla de destacados del Home */
+      featured: z.boolean().default(false),
       /** Título descriptivo del proyecto */
       title: z.string(),
       /** Resumen corto de los objetivos y alcances */
@@ -36,12 +40,13 @@ export const collections = {
       cover: image().optional(),
       /** Texto alternativo descriptivo para la imagen de portada */
       coverAlt: z.string().optional(),
-      /** Arreglo opcional con rutas a capturas secundarias de pantalla para la galería */
-      imagenes: z.array(image()).optional(),
-      /** Arreglo opcional con textos alternativos correspondientes a cada captura de la galería */
-      imagenesAlt: z.array(z.string()).optional(),
-      /** Tipo de proyecto opcional (ej: 'Personal', 'Práctica') */
-      tipo: z.string().optional(),
+      /** Capturas secundarias de pantalla con su epígrafe descriptivo acoplado */
+      imagenes: z.array(
+        z.object({
+          src: image(),
+          alt: z.string(),
+        })
+      ).default([]),
       /** Categoría del proyecto para filtrado en la interfaz */
       categoria: z.enum(['Escritorio', 'Web / Extensiones']).default('Escritorio'),
     }),

@@ -29,7 +29,7 @@ export const PERSONAL_INFO = {
   /** Perfil oficial de GitHub */
   github: "https://github.com/Adriel-M-A",
   /** Perfil oficial de LinkedIn */
-  linkedin: "https://www.linkedin.com/in/adriel-agustin-montes-66460b202/",
+  linkedin: "https://www.linkedin.com/in/adriel-agustin-montes/",
   /** Dominio de producción del portafolio */
   domain: "https://montesadriel.vercel.app",
 } as const;

@@ -33,7 +33,7 @@ const cardTechs = allTechs.slice(0, 4);
     href={`/proyectos/${id}`}
     tabindex="-1"
     aria-hidden="true"
-    class="relative aspect-video w-full bg-surface border-b border-border flex items-center justify-center text-center overflow-hidden block"
+    class="relative aspect-video w-full bg-surface border-b border-border flex items-center justify-center text-center overflow-hidden"
   >
     {cover ? (
       <Image
@@ -41,6 +41,8 @@ const cardTechs = allTechs.slice(0, 4);
         alt={coverAlt || `Portada del proyecto ${title}`}
         width={800}
         height={450}
+        widths={[400, 800]}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
       />
     ) : (
@@ -79,7 +81,7 @@ const cardTechs = allTechs.slice(0, 4);
             href={github}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-foreground hover:text-muted-foreground transition-colors inline-flex items-center gap-1.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             aria-label={`Repositorio público de ${title}`}
           >
             <Icon name="github" size={14} />
@@ -91,7 +93,7 @@ const cardTechs = allTechs.slice(0, 4);
             href={demo}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-foreground hover:text-muted-foreground transition-colors inline-flex items-center gap-1.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             aria-label={`Demo online de ${title}`}
           >
             <Icon name="external-link" size={14} />

@@ -1,4 +1,6 @@
 ---
+order: 2
+featured: false
 title: "Sistema de Reportes de Cooperativas"
 description: "Herramienta de escritorio en Python que automatiza la generación de reportes mensuales a partir de datos de 32 cooperativas eléctricas de la provincia del Chubut."
 tecnologias:
@@ -13,15 +15,14 @@ github: "privado"
 demo: ""
 cover: "./cover.webp"
 coverAlt: "Interfaz de la aplicación de reportes mensuales de cooperativas eléctricas"
-imagenes:
-  - "./screenshot-1.webp"
-  - "./screenshot-2.webp"
-  - "./screenshot-3.webp"
-imagenesAlt:
-  - "Pantalla de carga y selección de archivos y carpetas de cooperativas"
-  - "Visualización de progreso del procesamiento por lote y logs de validación"
-  - "Ejemplo de reporte consolidado final generado en formato Excel con gráficos automáticos"
 categoria: "Escritorio"
+imagenes:
+  - src: "./screenshot-1.webp"
+    alt: "Pantalla de carga y selección de archivos y carpetas de cooperativas"
+  - src: "./screenshot-2.webp"
+    alt: "Visualización de progreso del procesamiento por lote y logs de validación"
+  - src: "./screenshot-3.webp"
+    alt: "Ejemplo de reporte consolidado final generado en formato Excel con gráficos automáticos"
 ---
 
 ## El problema

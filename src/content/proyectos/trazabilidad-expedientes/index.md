@@ -1,4 +1,6 @@
 ---
+order: 1
+featured: true
 title: "Sistema de Trazabilidad de Expedientes"
 description: "Aplicación interna en red desarrollada para el EPRESP Chubut que permite controlar la ubicación, circulación y custodia de expedientes físicos dentro de la institución."
 tecnologias:
@@ -13,19 +15,18 @@ github: "privado"
 demo: ""
 cover: "./cover.webp"
 coverAlt: "Interfaz principal de control del Sistema de Trazabilidad de Expedientes"
-imagenes:
-  - "./screenshot-1.webp"
-  - "./screenshot-2.webp"
-  - "./screenshot-3.webp"
-  - "./screenshot-4.webp"
-  - "./screenshot-5.webp"
-imagenesAlt:
-  - "Listado general de expedientes con filtros por estado actual y área en custodia"
-  - "Bandeja de expedientes asignados en poder del usuario autenticado"
-  - "Vista detallada de un expediente con su historial completo de movimientos"
-  - "Formulario para registrar una nueva transferencia interna de expediente entre sectores"
-  - "Panel de administración para la gestión de personal, sectores y roles del sistema"
 categoria: "Escritorio"
+imagenes:
+  - src: "./screenshot-1.webp"
+    alt: "Listado general de expedientes con filtros por estado actual y área en custodia"
+  - src: "./screenshot-2.webp"
+    alt: "Bandeja de expedientes asignados en poder del usuario autenticado"
+  - src: "./screenshot-3.webp"
+    alt: "Vista detallada de un expediente con su historial completo de movimientos"
+  - src: "./screenshot-4.webp"
+    alt: "Formulario para registrar una nueva transferencia interna de expediente entre sectores"
+  - src: "./screenshot-5.webp"
+    alt: "Panel de administración para la gestión de personal, sectores y roles del sistema"
 ---
 
 ## El problema

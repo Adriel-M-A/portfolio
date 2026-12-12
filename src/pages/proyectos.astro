@@ -5,12 +5,20 @@ import { getCollection } from "astro:content";
 import { PERSONAL_INFO } from "../constants";
 
 const proyectosEntries = await getCollection("proyectos");
+proyectosEntries.sort((a, b) => a.data.order - b.data.order);
 
-proyectosEntries.sort((a, b) => a.id.localeCompare(b.id));
+const categorias = [
+  { label: "Todos", count: proyectosEntries.length },
+  { label: "Escritorio", count: proyectosEntries.filter((p) => p.data.categoria === "Escritorio").length },
+  { label: "Web / Extensiones", count: proyectosEntries.filter((p) => p.data.categoria === "Web / Extensiones").length },
+];
+
+const filterBtnClass =
+  "font-mono text-xs md:text-sm px-4 py-2 font-medium transition-colors cursor-pointer border border-border text-muted-foreground bg-card hover:text-foreground hover:border-foreground/40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:border-transparent aria-pressed:hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 ---
 
 <Layout title={`Proyectos | ${PERSONAL_INFO.fullName}`}>
-  <main class="max-w-6xl mx-auto px-6 py-16">
+  <main id="main-content" class="max-w-6xl mx-auto px-6 py-16">
     <div class="mb-12">
       <h1 class="mb-4">Proyectos</h1>
       <p class="text-base text-muted-foreground leading-relaxed max-w-2xl">
@@ -25,40 +33,24 @@ proyectosEntries.sort((a, b) => a.id.localeCompare(b.id));
       <div
         class="flex flex-wrap gap-2.5"
         id="filter-tabs"
-        role="tablist"
-        aria-label="Filtrar proyectos"
+        role="group"
+        aria-label="Filtrar proyectos por categoría"
       >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          data-filter="Todos"
-          class="font-mono text-xs md:text-sm px-4 py-2 font-medium transition-colors cursor-pointer border bg-primary text-primary-foreground border-transparent hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          Todos ({proyectosEntries.length})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-filter="Escritorio"
-          class="font-mono text-xs md:text-sm px-4 py-2 font-medium transition-colors cursor-pointer border border-border text-muted-foreground bg-card hover:text-foreground hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          Escritorio ({proyectosEntries.filter((p) => p.data.categoria === "Escritorio").length})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-filter="Web / Extensiones"
-          class="font-mono text-xs md:text-sm px-4 py-2 font-medium transition-colors cursor-pointer border border-border text-muted-foreground bg-card hover:text-foreground hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          Web / Extensiones ({proyectosEntries.filter((p) => p.data.categoria === "Web / Extensiones").length})
-        </button>
+        {categorias.map((cat, idx) => (
+          <button
+            type="button"
+            aria-pressed={idx === 0 ? "true" : "false"}
+            data-filter={cat.label}
+            class={filterBtnClass}
+          >
+            {cat.label} ({cat.count})
+          </button>
+        ))}
       </div>
+      <p id="filter-status" role="status" aria-live="polite" class="sr-only"></p>
     </div>
 
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {proyectosEntries.map((entry) => <ProyectoCard proyecto={entry} />)}
     </section>
   </main>
@@ -71,34 +63,26 @@ proyectosEntries.sort((a, b) => a.id.localeCompare(b.id));
     const filterTabsContainer = document.getElementById("filter-tabs");
     if (!filterTabsContainer) return;
 
-    const buttons = filterTabsContainer.querySelectorAll("button");
-    const cards = document.querySelectorAll(
-      ".project-card",
-    ) as NodeListOf<HTMLElement>;
+    const buttons = filterTabsContainer.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>(".project-card");
+    const statusEl = document.getElementById("filter-status");
 
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         const filter = button.getAttribute("data-filter");
         if (!filter) return;
 
-        // Actualizar estado de los botones
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
         buttons.forEach((btn) => {
-          if (btn === button) {
-            btn.setAttribute("aria-selected", "true");
-            btn.className =
-              "font-mono text-xs md:text-sm px-4 py-2 font-medium transition-colors cursor-pointer border bg-primary text-primary-foreground border-transparent hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-          } else {
-            btn.setAttribute("aria-selected", "false");
-            btn.className =
-              "font-mono text-xs md:text-sm px-4 py-2 font-medium transition-colors cursor-pointer border border-border text-muted-foreground bg-card hover:text-foreground hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-          }
+          btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
         });
 
-        // Filtrar las tarjetas con animación
+        let visibleCount = 0;
+
         cards.forEach((card) => {
           const category = card.getAttribute("data-category");
 
-          // Cancelar cualquier timeout anterior
           const prevTimeout = filterTimeouts.get(card);
           if (prevTimeout) {
             clearTimeout(prevTimeout);
@@ -106,24 +90,35 @@ proyectosEntries.sort((a, b) => a.id.localeCompare(b.id));
           }
 
           if (filter === "Todos" || category === filter) {
-            // Si estaba oculta con hidden, la removemos y la dejamos invisible para la animación de entrada
+            visibleCount++;
+            if (reducedMotion) {
+              card.classList.remove("hidden");
+              card.style.opacity = "";
+              card.style.transform = "";
+              return;
+            }
+
             if (card.classList.contains("hidden")) {
               card.classList.remove("hidden");
               card.style.opacity = "0";
               card.style.transform = "scale(0.95)";
             }
-            // Forzar reflow y animar
             requestAnimationFrame(() => {
               void card.offsetHeight;
               card.style.opacity = "1";
               card.style.transform = "scale(1)";
             });
           } else {
-            // Animar salida
+            if (reducedMotion) {
+              card.classList.add("hidden");
+              card.style.opacity = "";
+              card.style.transform = "";
+              return;
+            }
+
             card.style.opacity = "0";
             card.style.transform = "scale(0.95)";
 
-            // Ocultar físicamente al finalizar la animación
             const timeoutId = setTimeout(() => {
               card.classList.add("hidden");
               filterTimeouts.delete(card);
@@ -131,10 +126,16 @@ proyectosEntries.sort((a, b) => a.id.localeCompare(b.id));
             filterTimeouts.set(card, timeoutId);
           }
         });
+
+        if (statusEl) {
+          statusEl.textContent =
+            filter === "Todos"
+              ? `Mostrando todos los proyectos (${visibleCount})`
+              : `Mostrando ${visibleCount} ${visibleCount === 1 ? "proyecto" : "proyectos"} en ${filter}`;
+        }
       });
     });
   }
 
-  // Inicializar con Astro View Transitions (incluye la carga inicial)
   document.addEventListener("astro:page-load", initFilters);
 </script>

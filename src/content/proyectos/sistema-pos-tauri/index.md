@@ -1,4 +1,6 @@
 ---
+order: 4
+featured: false
 title: "Sistema de Ventas para Comercios Locales"
 description: "Aplicación de escritorio desarrollada para pequeños comercios y quioscos, enfocada en registrar ventas, controlar stock y generar reportes de forma simple, rápida y completamente offline."
 tecnologias:
@@ -17,17 +19,16 @@ github: "https://github.com/Adriel-M-A/pos-tauri"
 demo: ""
 cover: "./cover.webp"
 coverAlt: "Interfaz de punto de venta (POS) ligera construida con Tauri y Rust"
-imagenes:
-  - "./screenshot-1.webp"
-  - "./screenshot-2.webp"
-  - "./screenshot-3.webp"
-  - "./screenshot-4.webp"
-imagenesAlt:
-  - "Módulo de inventario mostrando stock mínimo y herramientas de edición"
-  - "Sección de historial de ventas filtrada por fecha"
-  - "Sección de reportes diarios con gráficos de barra interactivos de ganancias"
-  - "Módulo de auditorías de cierres de caja"
 categoria: "Escritorio"
+imagenes:
+  - src: "./screenshot-1.webp"
+    alt: "Módulo de inventario mostrando stock mínimo y herramientas de edición"
+  - src: "./screenshot-2.webp"
+    alt: "Sección de historial de ventas filtrada por fecha"
+  - src: "./screenshot-3.webp"
+    alt: "Sección de reportes diarios con gráficos de barra interactivos de ganancias"
+  - src: "./screenshot-4.webp"
+    alt: "Módulo de auditorías de cierres de caja"
 ---
 
 ## El problema

@@ -1,4 +1,6 @@
 ---
+order: 6
+featured: false
 title: "Netflix Modal Navigator"
 description: "Extensión de Chrome que soluciona la navegación entre recomendaciones del modal de detalles de Netflix, inyectando un botón nativo que carga títulos similares sin disparar la reproducción automática."
 tecnologias:
@@ -11,7 +13,6 @@ github: "https://github.com/Adriel-M-A/netflix-modal-navigator"
 demo: ""
 cover: "./cover.webp"
 coverAlt: "Botón de información inyectado en las tarjetas de recomendación del modal de detalles de Netflix"
-tipo: "Personal"
 categoria: "Web / Extensiones"
 ---
 
